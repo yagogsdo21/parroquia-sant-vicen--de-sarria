@@ -45,6 +45,33 @@
     </ul></nav>
   </div>
 </header>
+
+<style>
+.avis-nadal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(30,10,15,.78)}
+.avis-nadal.on{display:flex}
+.avis-nadal .box{position:relative;max-width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
+.avis-nadal img{display:block;max-width:100%;max-height:calc(100vh - 100px);width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.avis-nadal .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#5b1020;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.avis-nadal .ok{margin-top:12px;padding:10px 26px;border:0;border-radius:999px;background:#5b1020;color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+@media(max-width:560px){.avis-nadal .x{top:-10px;right:-6px}}
+</style>
+<div class="avis-nadal" id="avisNadal" role="dialog" aria-modal="true" aria-label="Horari de misses de Nadal">
+  <div class="box">
+    <button class="x" type="button" aria-label="Tanca" data-close>&times;</button>
+    <img src="uploads/horari-nadal.jpg" alt="Horari de misses del dia de Nadal. Dijous 24: 19 h vigília de Nadal; 00 h tradicional Missa del Gall. Divendres 25: 10 h, 11.30 h, 13 h i 20.15 h.">
+    <button class="ok" type="button" data-close>Tanca</button>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('avisNadal');if(!el)return;
+  function close(){el.classList.remove('on');document.body.style.overflow='';try{sessionStorage.setItem('avisNadal','1')}catch(e){}}
+  var seen=false;try{seen=sessionStorage.getItem('avisNadal')==='1'}catch(e){}
+  if(!seen){el.classList.add('on');document.body.style.overflow='hidden';}
+  el.addEventListener('click',function(e){if(e.target===el||e.target.hasAttribute('data-close'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
 <main>
   <div class="hero">
     <div class="wrap">
